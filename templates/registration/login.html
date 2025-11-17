@@ -1,0 +1,114 @@
+{% extends 'base.html' %} {% block title %}Iniciar Sesión - Sistema Censal{% endblock %} {% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow border-0 mt-5">
+        <div class="card-header bg-primary text-white text-center py-4">
+          <h1 class="h3 mb-0">
+            <i class="fas fa-sign-in-alt me-2" aria-hidden="true"></i>Iniciar
+            Sesión
+          </h1>
+        </div>
+        <div class="card-body p-5">
+          {% if form.errors %}
+          <div
+            class="alert alert-danger alert-dismissible fade show"
+            role="alert">
+            <i class="fas fa-exclamation-triangle me-2" aria-hidden="true"></i>
+            Usuario o contraseña incorrectos. Por favor, inténtalo de nuevo.
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="alert"
+              aria-label="Cerrar alerta"></button>
+          </div>
+          {% endif %} {% if next %} {% if user.is_authenticated %}
+          <div class="alert alert-warning" role="alert">
+            <i class="fas fa-exclamation-circle me-2" aria-hidden="true"></i>
+            Tu cuenta no tiene acceso a esta página.
+          </div>
+          {% else %}
+          <div class="alert alert-info" role="alert">
+            <i class="fas fa-info-circle me-2" aria-hidden="true"></i>
+            Por favor, inicia sesión para acceder a esta página.
+          </div>
+          {% endif %} {% endif %}
+
+          <form method="post" action="{% url 'usuarios:login' %}">
+            {% csrf_token %}
+
+            <div class="mb-4">
+              <label for="id_username" class="form-label fw-semibold">
+                <i class="fas fa-user me-2" aria-hidden="true"></i>Usuario
+              </label>
+              <input
+                type="text"
+                name="username"
+                class="form-control form-control-lg"
+                id="id_username"
+                placeholder="Ingresa tu usuario"
+                required
+                autocomplete="username"
+                aria-describedby="usernameHelp" />
+              <div id="usernameHelp" class="form-text">
+                Ingresa tu nombre de usuario.
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="id_password" class="form-label fw-semibold">
+                <i class="fas fa-lock me-2" aria-hidden="true"></i>Contraseña
+              </label>
+              <input
+                type="password"
+                name="password"
+                class="form-control form-control-lg"
+                id="id_password"
+                placeholder="Ingresa tu contraseña"
+                required
+                autocomplete="current-password"
+                aria-describedby="passwordHelp" />
+              <div id="passwordHelp" class="form-text">
+                Ingresa tu contraseña.
+              </div>
+            </div>
+
+            <input type="hidden" name="next" value="{{ next }}" />
+
+            <div class="d-grid gap-2">
+              <button
+                type="submit"
+                class="btn btn-primary btn-lg py-3"
+                aria-label="Iniciar sesión en el sistema">
+                <i class="fas fa-sign-in-alt me-2" aria-hidden="true"></i
+                >Ingresar al Sistema
+              </button>
+            </div>
+          </form>
+
+          <div class="text-center mt-4 pt-3 border-top">
+            <p class="text-muted mb-3">¿No tienes una cuenta?</p>
+            <a
+              href="{% url 'usuarios:registro' %}"
+              class="btn btn-outline-primary"
+              aria-label="Crear una nueva cuenta">
+              <i class="fas fa-user-plus me-2" aria-hidden="true"></i>Crear
+              Cuenta
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <a
+          href="{% url 'core:home' %}"
+          class="text-decoration-none text-muted"
+          aria-label="Volver a la página de inicio">
+          <i class="fas fa-arrow-left me-2" aria-hidden="true"></i>Volver al
+          Inicio
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

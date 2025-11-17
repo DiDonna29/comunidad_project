@@ -1,0 +1,103 @@
+{% extends 'base.html' %} 
+
+{% block title %}Dashboard - Sistema Censal{% endblock %} 
+
+{% block content %}
+<div class="container mt-4">
+  <h2>📊 Dashboard Principal</h2>
+
+  <h3 class="mt-4">Estadísticas Clave</h3>
+  <div class="row mt-3">
+    <div class="col-md-3">
+      <div class="card text-white bg-primary shadow-sm">
+        <div class="card-body text-center">
+          <p class="card-text mb-1">👥 Personas Censadas</p>
+          <h3 class="card-title display-4 fw-bold">
+            {{ stats.total_personas|default:0 }}
+          </h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-success shadow-sm">
+        <div class="card-body text-center">
+          <p class="card-text mb-1">🛍️ Responsables de Bolsa</p>
+          <h3 class="card-title display-4 fw-bold">
+            {{ stats.responsables_bolsa|default:0 }}
+          </h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-warning shadow-sm">
+        <div class="card-body text-center">
+          <p class="card-text mb-1">🏠 Familias</p>
+          <h3 class="card-title display-4 fw-bold">
+            {{ stats.total_familias|default:0 }}
+          </h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-info shadow-sm">
+        <div class="card-body text-center">
+          <p class="card-text mb-1">📍 Viviendas</p>
+          <h3 class="card-title display-4 fw-bold">
+            {{ stats.total_viviendas|default:0 }}
+          </h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-5">
+    <div class="col-md-12">
+      <h4>🚀 Acciones Rápidas</h4>
+      <div class="d-grid gap-2 d-md-flex">
+        <a href="{% url 'censo:lista_personas' %}" class="btn btn-primary btn-lg">
+          📝 Gestionar Censo
+        </a>
+
+        {% if user_profile.tipo_usuario == 'jefe' or user_profile.tipo_usuario == 'superadmin' %}
+        <a href="{% url 'usuarios:lista_usuarios' %}" class="btn btn-outline-secondary btn-lg">
+          👥 Ver Usuarios
+        </a>
+        <a href="{% url 'operativos:lista_operativos' %}" class="btn btn-outline-success btn-lg">
+          📦 Operativos
+        </a>
+        {% endif %}
+
+        {% if user_profile.tipo_usuario == 'superadmin' %}
+        <a href="{% url 'configuracion:dashboard_admin' %}" class="btn btn-outline-danger btn-lg">
+          ⚙️ Configuración
+        </a>
+        {% endif %}
+
+        <a href="{% url 'reportes:estadisticas' %}" class="btn btn-outline-info btn-lg">
+          📊 Reportes
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {% if user_profile.sector %}
+  <div class="row mt-5">
+    <div class="col-md-12">
+      <div class="card border-info shadow-sm">
+        <div class="card-header bg-info text-white">
+          <h5 class="mb-0">📍 Información de Zona Asignada</h5>
+        </div>
+        <div class="card-body">
+          <p class="mb-1"><strong>Sector:</strong> {{ user_profile.sector }}</p>
+          <p class="mb-1"><strong>Calle/Vereda:</strong> {{ user_profile.calle_vereda }}</p>
+          <p class="mb-0">
+            <strong>Municipio:</strong> {{ user_profile.municipio }}, {{
+            user_profile.estado }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

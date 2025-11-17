@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gestión de Censo - Sistema Censal</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+      rel="stylesheet" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container">
+        <a class="navbar-brand" href="{% url 'core:dashboard' %}"
+          >🏘️ Sistema Censal</a
+        >
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link text-white" href="{% url 'core:dashboard' %}"
+            >📊 Dashboard</a
+          >
+          <a class="nav-link text-white" href="{% url 'usuarios:perfil' %}"
+            >👤 Perfil</a
+          >
+          <a class="nav-link text-white" href="{% url 'logout' %}">🚪 Salir</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>📝 Gestión del Censo Poblacional</h2>
+        <div>
+          <a href="{% url 'censo:agregar_persona' %}" class="btn btn-success"
+            >➕ Agregar Persona</a
+          >
+          <a href="{% url 'core:dashboard' %}" class="btn btn-outline-secondary"
+            >← Volver</a
+          >
+        </div>
+      </div>
+
+      <div class="card">
+        <div
+          class="card-header bg-light d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">👥 Lista de Personas Censadas</h5>
+          <span class="badge bg-primary">{{ personas|length }} registros</span>
+        </div>
+        <div class="card-body">
+          {% if personas %}
+          <div class="table-responsive">
+            <table class="table table-striped table-hover">
+              <thead class="table-dark">
+                <tr>
+                  <th>Nombre Completo</th>
+                  <th>Cédula</th>
+                  <th>Edad</th>
+                  <th>Teléfono</th>
+                  <th>Responsable Bolsa</th>
+                  <th>Vivienda</th>
+                  <th>Sector</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for persona in personas %}
+                <tr>
+                  <td>
+                    <strong>{{ persona.nombre_completo }}</strong>
+                    {% if persona.discapacidad %}
+                    <span
+                      class="badge bg-warning"
+                      title="Persona con discapacidad"
+                      >♿</span
+                    >
+                    {% endif %}
+                  </td>
+                  <td>{{ persona.cedula_identidad|default:"-" }}</td>
+                  <td>{{ persona.edad|default:"-" }} años</td>
+                  <td>{{ persona.telefono_celular|default:"-" }}</td>
+                  <td>
+                    {% if persona.es_responsable == 'Sí' %}
+                    <span class="badge bg-success">Sí</span>
+                    {% else %}
+                    <span class="badge bg-secondary">No</span>
+                    {% endif %}
+                  </td>
+                  <td>{{ persona.numero_casa|default:"-" }}</td>
+                  <td>{{ persona.sector|default:"-" }}</td>
+                  <td>
+                    <div class="btn-group btn-group-sm">
+                      <button class="btn btn-outline-primary" title="Editar">
+                        ✏️
+                      </button>
+                      <button class="btn btn-outline-info" title="Ver Detalles">
+                        👁️
+                      </button>
+                      <button class="btn btn-outline-danger" title="Eliminar">
+                        🗑️
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <div class="alert alert-info text-center">
+            📝 No hay personas censadas en el sistema.
+            <br />
+            <a
+              href="{% url 'censo:agregar_persona' %}"
+              class="btn btn-primary mt-2">
+              ➕ Agregar Primera Persona
+            </a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Estadísticas rápidas -->
+      <div class="row mt-4">
+        <div class="col-md-3">
+          <div class="card text-white bg-success">
+            <div class="card-body text-center">
+              <h4>{{ personas|length }}</h4>
+              <p>Total Personas</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card text-white bg-warning">
+            <div class="card-body text-center">
+              <h4>{{ personas|length }}</h4>
+              <p>Responsables Bolsa</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card text-white bg-info">
+            <div class="card-body text-center">
+              <h4>0</h4>
+              <p>Familias</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card text-white bg-secondary">
+            <div class="card-body text-center">
+              <h4>0</h4>
+              <p>Viviendas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Sistema Censal Comunitario{% endblock %}</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+      rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <style>
+      .navbar-brand {
+        font-weight: 600;
+      }
+      .main-content {
+        min-height: calc(100vh - 120px);
+        padding: 20px 0;
+      }
+      .footer {
+        background-color: #f8f9fa;
+        border-top: 1px solid #dee2e6;
+        padding: 1rem 0;
+        margin-top: 2rem;
+      }
+      .card {
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        border: 1px solid rgba(0, 0, 0, 0.125);
+      }
+      .btn {
+        border-radius: 0.375rem;
+      }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container">
+        <a class="navbar-brand" href="{% url 'core:home' %}">
+          <i class="fas fa-home" aria-hidden="true"></i> Sistema Censal Comunitario
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            {% if user.is_authenticated %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'core:dashboard' %}">
+                <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
+                Dashboard
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'censo:lista_personas' %}">
+                <i class="fas fa-users" aria-hidden="true"></i> Censo
+              </a>
+            </li>
+            {% endif %}
+          </ul>
+
+          <ul class="navbar-nav">
+            {% if user.is_authenticated %}
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false">
+                <i class="fas fa-user" aria-hidden="true"></i> {{ user.username }}
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <li>
+                  <a class="dropdown-item" href="{% url 'usuarios:perfil' %}">
+                    <i class="fas fa-id-card" aria-hidden="true"></i> Mi Perfil
+                  </a>
+                </li>
+                {% if user.is_staff or user.is_superuser %}
+                <li>
+                  <a class="dropdown-item" href="{% url 'usuarios:lista_usuarios' %}">
+                    <i class="fas fa-users-cog" aria-hidden="true"></i>
+                    Gestionar Usuarios
+                  </a>
+                </li>
+                {% endif %}
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <form method="post" action="{% url 'logout' %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="dropdown-item text-danger border-0 bg-transparent" style="cursor: pointer;">
+                      <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                      Cerrar Sesión
+                    </button>
+                  </form>
+                </li>
+              </ul>
+            </li>
+            {% else %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'usuarios:login' %}">
+                <i class="fas fa-sign-in-alt" aria-hidden="true"></i> Iniciar Sesión
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'usuarios:registro' %}">
+                <i class="fas fa-user-plus" aria-hidden="true"></i> Registrarse
+              </a>
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="container mt-3">
+      {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        <i class="fas 
+          {% if message.tags == 'success' %}fa-check-circle
+          {% elif message.tags == 'error' %}fa-exclamation-circle
+          {% elif message.tags == 'warning' %}fa-exclamation-triangle
+          {% else %}fa-info-circle{% endif %}" aria-hidden="true">
+        </i>
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar mensaje"></button>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main class="main-content">
+      {% block content %}
+      {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <p class="mb-0 text-muted">
+              &copy; 2025 Sistema Censal Comunitario. Todos los derechos reservados.
+            </p>
+          </div>
+          <div class="col-md-6 text-end">
+            <p class="mb-0 text-muted">
+              Desarrollado con
+              <i class="fas fa-heart text-danger" aria-hidden="true"></i> para la comunidad
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

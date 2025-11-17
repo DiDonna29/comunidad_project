@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agregar Persona - Sistema Censal</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+      rel="stylesheet" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container">
+        <a class="navbar-brand" href="{% url 'core:dashboard' %}"
+          >🏘️ Sistema Censal</a
+        >
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link text-white" href="{% url 'core:dashboard' %}"
+            >📊 Dashboard</a
+          >
+          <a class="nav-link text-white" href="{% url 'censo:lista_personas' %}"
+            >📝 Censo</a
+          >
+          <a class="nav-link text-white" href="{% url 'logout' %}">🚪 Salir</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>➕ Agregar Nueva Persona al Censo</h2>
+        <a
+          href="{% url 'censo:lista_personas' %}"
+          class="btn btn-outline-secondary"
+          >← Volver al Listado</a
+        >
+      </div>
+
+      <div class="card">
+        <div class="card-header bg-success text-white">
+          <h5 class="mb-0">📋 Formulario de Registro Censal</h5>
+        </div>
+        <div class="card-body">
+          <form method="post">
+            {% csrf_token %}
+
+            <div class="row">
+              <div class="col-md-6">
+                <h6 class="border-bottom pb-2">👤 Información Personal</h6>
+
+                <div class="mb-3">
+                  <label for="nombres" class="form-label">Nombres *</label>
+                  <input
+                    type="text"
+                    id="nombres"
+                    name="nombres"
+                    class="form-control"
+                    placeholder="Ingrese los nombres completos"
+                    required
+                    title="Nombres de la persona" />
+                </div>
+
+                <div class="mb-3">
+                  <label for="apellidos" class="form-label">Apellidos *</label>
+                  <input
+                    type="text"
+                    id="apellidos"
+                    name="apellidos"
+                    class="form-control"
+                    placeholder="Ingrese los apellidos completos"
+                    required
+                    title="Apellidos de la persona" />
+                </div>
+
+                <div class="mb-3">
+                  <label for="cedula" class="form-label"
+                    >Cédula de Identidad</label
+                  >
+                  <input
+                    type="text"
+                    id="cedula"
+                    name="cedula"
+                    class="form-control"
+                    placeholder="Ej: V-12345678"
+                    title="Número de cédula de identidad" />
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label for="fecha_nacimiento" class="form-label"
+                        >Fecha de Nacimiento</label
+                      >
+                      <input
+                        type="date"
+                        id="fecha_nacimiento"
+                        name="fecha_nacimiento"
+                        class="form-control"
+                        title="Fecha de nacimiento" />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label for="sexo" class="form-label">Sexo</label>
+                      <select
+                        id="sexo"
+                        name="sexo"
+                        class="form-select"
+                        title="Sexo de la persona">
+                        <option value="">Seleccionar...</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="femenino">Femenino</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <h6 class="border-bottom pb-2">📞 Información de Contacto</h6>
+
+                <div class="mb-3">
+                  <label for="telefono" class="form-label"
+                    >Teléfono Celular</label
+                  >
+                  <input
+                    type="text"
+                    id="telefono"
+                    name="telefono"
+                    class="form-control"
+                    placeholder="Ej: 0412-1234567"
+                    title="Número de teléfono celular" />
+                </div>
+
+                <div class="mb-3">
+                  <label for="email" class="form-label">Email</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="persona@ejemplo.com"
+                    title="Dirección de correo electrónico" />
+                </div>
+
+                <h6 class="border-bottom pb-2 mt-4">
+                  🏠 Información de Vivienda
+                </h6>
+
+                <div class="mb-3">
+                  <label for="zona_id" class="form-label">Zona/Sector</label>
+                  <select
+                    id="zona_id"
+                    name="zona_id"
+                    class="form-select"
+                    title="Zona o sector donde vive">
+                    <option value="">Seleccionar zona...</option>
+                    {% for zona in zonas %}
+                    <option value="{{ zona.id }}">
+                      {{ zona.sector }} - {{ zona.calle_vereda }}
+                    </option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label for="numero_casa" class="form-label"
+                    >Número de Casa</label
+                  >
+                  <input
+                    type="text"
+                    id="numero_casa"
+                    name="numero_casa"
+                    class="form-control"
+                    placeholder="Ej: 25-B"
+                    title="Número o identificación de la vivienda" />
+                </div>
+              </div>
+            </div>
+
+            <div class="row mt-3">
+              <div class="col-md-12">
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    name="responsable_bolsa"
+                    id="responsable_bolsa"
+                    title="Indica si es responsable de bolsa alimenticia" />
+                  <label class="form-check-label" for="responsable_bolsa">
+                    ✅ Esta persona es responsable de recibir la bolsa
+                    alimenticia
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <button
+                type="submit"
+                class="btn btn-success btn-lg"
+                title="Guardar información de la persona">
+                💾 Guardar Persona
+              </button>
+              <button
+                type="reset"
+                class="btn btn-outline-secondary"
+                title="Limpiar todos los campos del formulario">
+                🔄 Limpiar Formulario
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="alert alert-info mt-3">
+        <strong>💡 Nota:</strong> Los campos marcados con * son obligatorios. La
+        información será verificada antes de ser incluida en el censo oficial.
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
